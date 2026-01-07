@@ -1,5 +1,5 @@
 import express from 'express'
-import { register, login, logout, getProfile, adminRegister} from '../controllers/userAuthentication.js';
+import { register, login, logout, getProfile, adminRegister,deleteProfile} from '../controllers/userAuthentication.js';
 import { userAuthMiddleware } from '../middlewares/userAuthMiddleware.js';
 
 export const authRouter = express.Router();
@@ -14,4 +14,6 @@ authRouter.post('/logout', userAuthMiddleware,logout)
 authRouter.get('/getProfile',userAuthMiddleware, getProfile)
 //admin register
 authRouter.post('/admin/register',userAuthMiddleware, adminRegister);
+//delete Profiile
+authRouter.delete('/deleteProfile',userAuthMiddleware, deleteProfile)
 

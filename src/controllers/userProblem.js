@@ -185,3 +185,22 @@ export const solvedAllProblemByUser = async(req,res) => {
   }
 }
 
+export const submittedProblem = async(req,res) => {
+    try {
+        const userId = req.user._id;
+        const problemId = req.params.problemId;
+
+        if(!userId || !problemId){
+            return res.status(400).json({message:'Invalid request parameters'});
+        }
+
+        const userSubmission = await Submission.find({userid:userId,problemid:problemId});
+        if(!userSubmission){
+            return res.status(200).json({message:'No submission found'});
+        }
+        return res.status(200).json({message:'Submission found', userSubmission:userSubmission});
+    } catch (error) {
+        return res.status(500).json({message:'Error getting submission', error:error.message});
+    }
+}
+

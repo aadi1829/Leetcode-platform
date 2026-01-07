@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+// import { Submission } from './submission.model';
 // import {Problem} from './problem.model.js';
 
 const userSchema = new mongoose.Schema({
@@ -42,5 +43,11 @@ const userSchema = new mongoose.Schema({
     minLength:8
   }
 },{timestamps:true});
+
+userSchema.post('findOneAndDelete', async(userInfo)=>{
+  if(userInfo){
+    await mongoose.model('Submission').deleteMany({userid:userInfo._id});
+  }
+})
 
 export const User = mongoose.model('User', userSchema);

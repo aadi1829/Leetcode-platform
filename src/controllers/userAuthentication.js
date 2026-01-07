@@ -3,6 +3,7 @@ import {validate} from '../utils/validator.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { client } from '../config/redis.js';
+import { Submission } from '../models/submission.model.js';
 
 //from this route,always user is registered , not Admin
 export const register = async(req,res) => {
@@ -141,4 +142,22 @@ export const adminRegister = async(req,res) => {
       message:error.message
     });
   } 
+}
+
+export const deleteProfile = async(req,res) => {
+  try {
+    const user = await User.findByIdAndDelete(req.user._id);
+
+    // await Submission.deleteMany({userid:user._id});
+
+    res.status(200).json({
+      success:true,
+      message:"User deleted successfully"
+    })
+  } catch (error) {
+    res.status(500).json({
+      success:false,
+      message:"Error occured while deleting user "+error.message
+    })
+  }
 }
